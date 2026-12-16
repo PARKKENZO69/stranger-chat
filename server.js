@@ -7,9 +7,9 @@
 //   2) node server.js
 //   3) index.html er SERVER_URL te "http://localhost:3000" bosan
 //      ar Socket.io client load korun (README te details ache).
-// Server ta: queue theke dujonke match kore, text relay kore,
-// WebRTC signaling (video call er offer/answer/ice) pass kore,
-// Next/Stop/Report handle kore. Chat save kore na.
+// Server ta: queue theke dujonke match kore, text + voice message
+// relay kore, Next/Stop/Report handle kore. Chat/voice save kore na.
+// (Camera/video nai — sudhu text ar voice.)
 // ============================================================
 const express = require("express");
 const http = require("http");
@@ -18,7 +18,7 @@ const path = require("path");
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: "*" } });
+const io = new Server(server, { cors: { origin: "*" }, maxHttpBufferSize: 5e6 });
 
 app.use(express.static(__dirname));
 app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
@@ -90,10 +90,13 @@ io.on("connection", (socket) => {
     if (pid) io.to(pid).emit("typing");
   });
 
-  // WebRTC video signaling
-  socket.on("webrtc", (data) => {
+  // Voice message: sudhu partner ke pathay, save kore na, size/duration check kore
+  socket.on("voice", (data) => {
     const pid = partners.get(socket.id);
-    if (pid) io.to(pid).emit("webrtc", data);
+    if (!pid || !data || typeof data.audio !== "string") return;
+    if (!data.audio.startsWith("data:audio") || data.audio.length > 2500000) return;
+    const duration = Math.min(60, Math.max(0, Number(data.duration) || 0));
+    io.to(pid).emit("voice", { audio: data.audio, duration });
   });
 
   socket.on("report", () => {
