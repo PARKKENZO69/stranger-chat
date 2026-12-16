@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stranger Chat — Natun Karor Sathe Kotha Bolun</title>
+<meta name="description" content="Account charai random aporichito manush er sathe anonymous chat. 18+ only. Bangladesh er jonno.">
+<style>
+:root{
+  /* Stranger Chat er nijer color — violet night + warm amber */
+  --ink:#20183d; --ink2:#171129; --paper:#f4f1fb; --card:#fffdf8;
+  --green:#7c3aed; --green-d:#5b21b6; --amber:#ffb020; --coral:#ff5a48;
+  --muted:#6f6885; --line:#e4dcf5; --radius:20px;
+  --shadow:0 18px 50px rgba(32,24,61,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Hind Siliguri","Noto Sans Bengali",Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--green-d);color:#fff;display:grid;place-items:center;font-size:19px;position:relative;flex:none}
+.logo-mark::after{content:"";position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--coral);border:2.5px solid var(--paper)}
+.logo span em{font-style:normal;color:var(--green)}
+.bd-badge{background:var(--coral);color:#fff;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;vertical-align:super}
+.nav-links{display:flex;gap:22px;align-items:center;font-weight:600;font-size:15px}
+.nav-links a{color:var(--ink);text-decoration:none}
+.nav-links a:hover{color:var(--green-d)}
+@media(max-width:640px){.nav-links a.hide-m{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:9px;justify-content:center;min-height:52px;transition:transform .15s,box-shadow .15s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(0,155,90,.35)}
+.btn-green:hover{background:var(--green-d)}
+.btn-amber{background:var(--amber);color:#3a2400}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-sm{padding:10px 18px;min-height:44px;font-size:15px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.live-pill{display:inline-flex;align-items:center;gap:8px;background:#ede9fe;border:1px solid #ddd6fe;color:var(--green-d);font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,155,90,.5)}70%{box-shadow:0 0 0 9px rgba(0,155,90,0)}100%{box-shadow:0 0 0 0 rgba(0,155,90,0)}}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.08;letter-spacing:-.03em;margin:18px 0 16px}
+h1 .hl{color:var(--green-d);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:7px;text-underline-offset:6px}
+.lede{font-size:19px;color:#43544d;max-width:34em;margin:0 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-note{margin-top:14px;font-size:14px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap}
+.stats b{font-size:26px;display:block;letter-spacing:-.02em}
+.stats small{color:var(--muted);font-weight:600}
+
+/* preview phone */
+.preview{background:var(--ink2);border-radius:28px;padding:18px;color:#eaf2ee;box-shadow:var(--shadow);transform:rotate(1.2deg)}
+.preview-head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 14px;border-bottom:1px solid rgba(255,255,255,.12);font-weight:700}
+.preview-head .who{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--amber);color:#3a2400;display:grid;place-items:center;font-weight:900}
+.bubble{max-width:82%;padding:10px 14px;border-radius:16px;margin:12px 0;font-size:15px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.bubble.them{background:#2b2145;border-bottom-left-radius:4px}
+.bubble.me{background:var(--green);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.typing{display:flex;gap:5px;padding:12px 14px}
+.typing i{width:8px;height:8px;border-radius:50%;background:#9db8ac;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.preview-bar{display:flex;gap:8px;margin-top:14px}
+.preview-bar .fake-input{flex:1;background:#2b2145;border-radius:999px;padding:11px 16px;color:#9db8ac;font-size:14px}
+.preview-bar .send{width:44px;height:44px;border-radius:50%;background:var(--amber);border:0;font-size:18px;color:#3a2400}
+
+/* ---------- sections ---------- */
+section.block{padding:54px 0}
+h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.02em;line-height:1.15;margin:0 0 10px}
+.sub{color:var(--muted);max-width:36em;margin:0 0 28px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:880px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step .num{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:14px}
+.step:nth-child(2) .num{background:var(--green)}
+.step:nth-child(3) .num{background:var(--coral)}
+.step h3{margin:0 0 6px;font-size:19px}
+.step p{margin:0;color:var(--muted)}
+
+.rules{background:var(--ink2);color:#eaf2ee;border-radius:28px;padding:36px}
+@media(max-width:640px){.rules{padding:24px}}
+.rules h2{color:#fff}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 34px;margin-top:10px}
+@media(max-width:700px){.rules-grid{grid-template-columns:1fr}}
+.rules li{margin-bottom:2px}
+.rules ul{padding-left:20px;color:#c4d6cd}
+.rules b{color:#fff}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{color:var(--muted);margin:10px 0 2px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer a{color:var(--green-d);font-weight:700;text-decoration:none}
+
+/* ---------- modal ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(11,26,22,.66);z-index:100;display:none;place-items:center;padding:16px}
+.modal-bg.open{display:grid}
+.modal{background:var(--card);border-radius:24px;max-width:440px;width:100%;padding:28px;box-shadow:var(--shadow)}
+.modal h3{margin:0 0 8px;font-size:23px}
+.modal p{color:var(--muted);margin:0 0 16px}
+.age-row{display:flex;gap:12px;align-items:flex-start;background:#fff3d6;border:1px solid #f0d48a;border-radius:14px;padding:14px;margin-bottom:16px}
+.age-row input{width:21px;height:21px;margin-top:2px;accent-color:var(--green-d);flex:none}
+.age-row label{font-weight:600;font-size:15px}
+.modal .btn{width:100%;margin-bottom:10px}
+
+/* ---------- chat app ---------- */
+#appView{display:none;min-height:100vh;background:var(--paper)}
+#appView.active{display:block}
+.app-top{background:var(--ink2);color:#fff}
+.app-top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;flex-wrap:wrap}
+.app-top .logo{color:#fff}
+.app-top .logo-mark::after{border-color:var(--ink2)}
+.online-chip{display:inline-flex;align-items:center;gap:8px;background:#2b2145;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700}
+.interest-bar{background:#fff;border-bottom:1px solid var(--line)}
+.interest-in{display:flex;gap:8px;align-items:center;padding:12px 0;flex-wrap:wrap}
+.interest-in label{font-weight:800;font-size:14px}
+#interestInput{border:2px solid var(--line);border-radius:999px;padding:9px 16px;min-width:170px;background:var(--paper)}
+.chip{background:#e7f6ee;color:var(--green-d);font-weight:700;font-size:13px;padding:6px 8px 6px 12px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.chip button{border:0;background:var(--green-d);color:#fff;width:19px;height:19px;border-radius:50%;font-size:12px;line-height:1;padding:0}
+.chat-shell{display:grid;grid-template-columns:340px 1fr;gap:18px;padding:20px 0 26px;align-items:start}
+@media(max-width:880px){.chat-shell{grid-template-columns:1fr}}
+.video-card{background:var(--ink2);border-radius:var(--radius);overflow:hidden;color:#fff}
+.video-stage{position:relative;aspect-ratio:4/5;max-height:420px;background:radial-gradient(circle at 50% 35%,#2b4a3f,#13271f 70%);display:grid;place-items:center;text-align:center}
+.video-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.video-stage .big-avatar{width:88px;height:88px;border-radius:50%;background:var(--amber);color:#3a2400;font-size:36px;font-weight:900;display:grid;place-items:center;margin:0 auto 12px}
+.video-stage p{color:#b9cec4;margin:0;padding:0 20px;position:relative;z-index:2}
+.local-cam{position:absolute;right:12px;bottom:12px;width:96px;height:128px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.7);display:none;z-index:3;background:#000}
+.local-cam.on{display:block}
+.local-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.video-controls{padding:14px;display:flex;flex-direction:column;gap:10px}
+.cam-row{display:flex;gap:8px;flex-wrap:wrap}
+.cam-btn{flex:1;background:#2b2145;color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:11px 8px;font-weight:700;font-size:14px;min-height:44px}
+.cam-btn.on{background:var(--amber);color:#3a2400;border-color:var(--amber)}
+.safety-tip{font-size:13px;color:#b9cec4;background:#1c332a;border-radius:12px;padding:11px 13px;margin:0}
+.chat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;height:min(72vh,640px);min-height:470px}
+@media(max-width:880px){.chat-card{height:66vh;min-height:440px}}
+.chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chat-head .stranger-name{font-weight:900;font-size:17px}
+.chat-head .sub-info{color:var(--muted);font-size:13px;font-weight:600}
+.status-pill{font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;background:#fff3d6;color:#7a5200}
+.status-pill.connected{background:#ede9fe;color:var(--green-d)}
+.status-pill.searching{background:#fff3d6;color:#7a5200}
+#messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(#fffdf8,#f9f5ea)}
+.sys{align-self:center;background:#ece7d8;color:#6b6455;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;margin:10px 0;text-align:center;max-width:90%}
+.msg{max-width:78%;padding:11px 15px;border-radius:18px;font-size:15.5px;animation:pop .3s ease;overflow-wrap:anywhere}
+.msg.them{background:#e9f0eb;border-bottom-left-radius:5px;align-self:flex-start}
+.msg.me{background:var(--green);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
+.msg .meta{display:block;font-size:11px;opacity:.75;margin-top:4px;font-weight:700}
+.hidden-tag{background:#3a2400;color:#ffd27a;font-size:12px;padding:2px 8px;border-radius:999px;font-weight:800}
+.chat-actions{display:flex;gap:9px;padding:13px 16px;border-top:1px solid var(--line);flex-wrap:wrap;background:#fff}
+.chat-actions .btn{flex:1;min-width:118px}
+.input-row{display:flex;gap:9px;padding:12px 16px 16px;background:#fff;border-top:1px solid var(--line)}
+#msgInput{flex:1;border:2px solid var(--line);border-radius:999px;padding:13px 18px;background:var(--paper);min-width:0}
+#msgInput:focus{border-color:var(--green);outline:none}
+.send-btn{width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:20px}
+.send-btn[disabled]{background:#b9c4be}
+.emoji-row{display:flex;gap:6px;padding:0 16px 12px;background:#fff;flex-wrap:wrap}
+.emoji-row button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 12px;font-size:15px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;z-index:200;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.spinner{width:46px;height:46px;border-radius:50%;border:6px solid #2b2145;border-top-color:var(--amber);margin:0 auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= LANDING ================= -->
+<div id="landing">
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark">SC</span><span>Stranger<em>Chat</em></span><span class="bd-badge">BD</span></a>
+    <nav class="nav-links">
+      <a href="#how" class="hide-m">Kivabe kaj kore</a>
+      <a href="#rules" class="hide-m">Rules</a>
+      <a href="#faq" class="hide-m">FAQ</a>
+      <button class="btn btn-green btn-sm" onclick="openAgeGate()">Chat Shuru Korun</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="live-pill"><span class="dot"></span> Ekhon online: <span id="onlineCount">1,284</span> jon</span>
+        <h1>Natun karo sathe golpo korun, <span class="hl">pordar arale thekei.</span></h1>
+        <p class="lede">Stranger Chat e kono account, naam ba number lage na. "Start" chap din, ar Bangladesh er random ekjon aporichito manush er sathe anonymous chat shuru korun. Kotha jombe na? Next chap dilei notun jon asbe.</p>
+        <div class="hero-cta">
+          <button class="btn btn-green" onclick="openAgeGate()">▶ Random Chat Shuru Korun</button>
+          <a class="btn btn-ghost" href="#how">Kivabe kaj kore?</a>
+        </div>
+        <div class="hero-note"><span>🔒 Kono account na</span><span>🚫 Chat save hoy na</span><span>🔞 18+ only</span></div>
+        <div class="stats">
+          <div><b id="statOnline">1,284</b><small>online ekhon</small></div>
+          <div><b>0</b><small>account / login</small></div>
+          <div><b>2 min</b><small>por chat auto delete</small></div>
+        </div>
+      </div>
+
+      <div class="preview" aria-hidden="true">
+        <div class="preview-head">
+          <div class="who"><span class="avatar">?</span><span>Stranger <small style="color:#9db8ac">· Dhaka</small></span></div>
+          <span style="color:#7ee2ae;font-size:13px">● Connected</span>
+        </div>
+        <div class="bubble them">Assalamu alaikum! Kemon achen? 👋</div>
+        <div class="bubble me">Wa alaikum assalam! Valo, apni kemon achen?</div>
+        <div class="bubble them">Alhamdulillah. Kothay thaken apni?</div>
+        <div class="bubble me">Chattogram e. Apni?</div>
+        <div class="bubble them">Dhaka, Mirpur theke. Cricket dekhen? 🏏</div>
+        <div class="typing"><span style="color:#9db8ac;font-size:13px;margin-right:6px">Stranger likhche…</span><i></i><i></i><i></i></div>
+        <div class="preview-bar"><div class="fake-input">Message likhun…</div><button class="send" tabindex="-1">➤</button></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block wrap" id="how">
+    <h2>3 step e chat shuru</h2>
+    <p class="sub">Kono sign-up jhamela nai. Button chaplei kaj shesh.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Start chap din</h3><p>Apnar boyosh 18+ confirm kore "Start" din. Iccha hole interest likhun — jemon cricket, music, movie — tahole similar interest er manush paoar chance barbe.</p></div>
+      <div class="step"><div class="num">2</div><h3>Random stranger match hobe</h3><p>System apnake random ekjon online manush er sathe connect kore dibe. Dujoner naam, chobi, number — kichui dekhabe na.</p></div>
+      <div class="step"><div class="num">3</div><h3>Kotha bolun, ba Next din</h3><p>Bondhuttopurno kotha bolun. Na valo lagle "Next" chap dilei oi chat sesh, notun stranger asbe. "Stop" dile puro chat sesh.</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="rules" style="padding-top:0">
+    <div class="rules">
+      <h2>Nirapotta ar rules — obossoi porun</h2>
+      <div class="rules-grid">
+        <ul>
+          <li><b>18+ only.</b> Boyosh kom hole ei site use korben na.</li>
+          <li><b>Personal info deb en na</b> — phone number, address, school/office er naam, social ID kichu na.</li>
+          <li>Number, link, email likhle system <b>auto hide kore dibe</b> apnar nirapottar jonno.</li>
+          <li>Kharap bhasha, harassment, sexual content — <b>strictly na</b>.</li>
+        </ul>
+        <ul>
+          <li>Karor kotha kharap lagle <b>Report</b> ba Next chap din, sathe sathe chole asun.</li>
+          <li>Chat <b>save hoy na</b> — dujon chole gele message delete hoye jay.</li>
+          <li>Oporechapur manush er sathe takar len-den ba dekha korar kotha bolben na.</li>
+          <li>Rules vangla apnake site theke ban kore deya hote pare.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap faq" id="faq" style="padding-top:0">
+    <h2>Sadharon proshno</h2>
+    <p class="sub">Ja ja janar dorkar.</p>
+    <details><summary>Eta ki free?</summary><p>Hya, puro free. Kono account, subscription ba taka lagbe na.</p></details>
+    <details><summary>Amar kotha ki keu dekhte parbe?</summary><p>Na. Chat sudhu apnar ar oi stranger er moddhe thake, ar site e save kora hoy na. Tao nirapottar jonno personal info share korben na.</p></details>
+    <details><summary>Stranger na pele ki hobe?</summary><p>Ekto opekkha korun, arekjon online holei connect hoye jabe. "Next" chap diye abar try korte paren.</p></details>
+    <details><summary>Camera on kora jabe?</summary><p>Chat screen e camera on/off button ache. Camera sudhu apni iccha korlei on hobe — age thekei permission chaibe browser.</p></details>
+    <details><summary>Kharap manush pele ki korbo?</summary><p>Sathe sathe "Stop" ba "Next" chap din, darkar hole Report korun. Apnar comfort tai sobcheye boro.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Stranger Chat — Anonymous chat, 18+ only.</span>
+    <span><a href="#rules">Safety rules</a> · Community guidelines respect korun</span>
+  </div>
+</footer>
+</div>
+
+<!-- ================= CHAT APP ================= -->
+<div id="appView">
+  <div class="app-top">
+    <div class="wrap app-top-in">
+      <a class="logo" href="#" onclick="goHome(event)"><span class="logo-mark">SC</span><span>Stranger<em style="font-style:normal;color:#c4b5fd">Chat</em></span><span class="bd-badge">BD</span></a>
+      <span class="online-chip"><span class="dot"></span> Online: <span id="onlineCount2">1,284</span></span>
+      <span class="online-chip" id="modeBadge">Mode check hocche…</span>
+      <button class="btn btn-ghost btn-sm" onclick="goHome(event)" style="color:#fff;border-color:#3a554a">← Home</button>
+    </div>
+  </div>
+
+  <div class="interest-bar">
+    <div class="wrap interest-in">
+      <label for="interestInput">🎯 Amar interest:</label>
+      <input id="interestInput" placeholder="jemon: cricket, music (Enter chap din)" maxlength="24">
+      <span id="chips" style="display:contents"></span>
+      <small style="color:var(--muted)">Interest mile amon manush age paben</small>
+    </div>
+  </div>
+
+  <div class="wrap chat-shell">
+    <!-- video side -->
+    <div class="video-card">
+      <div class="video-stage" id="videoStage">
+        <div id="stagePlaceholder">
+          <div class="big-avatar" id="stageAvatar">?</div>
+          <p id="stageText">Chat shuru korte <b style="color:#fff">Start</b> chap din</p>
+        </div>
+        <video id="remoteVideo" autoplay playsinline style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+        <div class="local-cam" id="localCam"><video id="localVideo" autoplay playsinline muted></video></div>
+      </div>
+      <div class="video-controls">
+        <p class="safety-tip">🛡️ <b style="color:#fff">Nirapotta:</b> Camera on kora apnar iccha. Personal info share korben na — number/link auto hide hoye jabe.</p>
+        <div class="cam-row">
+          <button class="cam-btn" id="camBtn" onclick="toggleCamera()">📷 Camera On</button>
+          <button class="cam-btn" id="micBtn" onclick="toggleMic()">🎤 Mic On</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- chat side -->
+    <div class="chat-card">
+      <div class="chat-head">
+        <div>
+          <div class="stranger-name" id="strangerName">Kono stranger nai ekhono</div>
+          <div class="sub-info" id="strangerInfo">Start chap dile random manush match hobe · <span id="chatTimer">00:00</span></div>
+        </div>
+        <span class="status-pill" id="statusPill">● Offline</span>
+      </div>
+
+      <div id="messages" aria-live="polite"></div>
+
+      <div class="chat-actions">
+        <button class="btn btn-amber" id="startBtn" onclick="startChat()">▶ Start</button>
+        <button class="btn btn-dark" id="nextBtn" onclick="nextStranger()" disabled>⏭ Next</button>
+        <button class="btn btn-coral" id="stopBtn" onclick="stopChat()" disabled>⏹ Stop</button>
+        <button class="btn btn-ghost" id="reportBtn" onclick="reportStranger()" disabled style="flex:.6">🚩 Report</button>
+      </div>
+
+      <div class="input-row">
+        <input id="msgInput" placeholder="Apnar message likhun… (Enter = send)" maxlength="500" disabled>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" disabled title="Send">➤</button>
+      </div>
+      <div class="emoji-row">
+        <button onclick="quickSend('Hello! 👋')">👋 Hello</button>
+        <button onclick="quickSend('Kemon achen?')">Kemon achen?</button>
+        <button onclick="quickSend('Kothay thaken apni?')">Kothay thaken?</button>
+        <button onclick="quickSend('😂😂')">😂</button>
+        <button onclick="quickSend('🏏 Cricket dekhen?')">🏏 Cricket</button>
+        <button onclick="quickSend('🎵 Music shunen?')">🎵 Music</button>
+        <button onclick="quickSend('Bye, valo thakben! 👋')">👋 Bye</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 18+ modal -->
+<div class="modal-bg" id="ageModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>🔞 Age confirm korun</h3>
+    <p>Ei site e aporichito manush er sathe anonymous chat hobe. Shuru korar age confirm korun apnar boyosh 18 ba tar beshi, ar apni safety rules mene cholben.</p>
+    <div class="age-row"><input type="checkbox" id="ageCheck"><label for="ageCheck">Amar boyosh 18+ ebong ami personal info share korbo na, kharap achoron korbo na.</label></div>
+    <button class="btn btn-green" id="ageGo" onclick="confirmAge()" disabled>✓ Confirm kore Chat Shuru Korun</button>
+    <button class="btn btn-ghost" onclick="closeAgeGate()">Na, pore asbo</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIG — LIVE HOSTING ER JONNO
+   ------------------------------------------------------------
+   1) Render diye host korle (sobcheye shohoj): website ar
+      server ek-i jaygay thake — nicher duita khali rakun.
+      Kono change lage na, direct onrender.com link e cholbe.
+
+   2) GitHub Pages e website ar Render e server alada dile:
+      DEPLOYED_BACKEND_URL te tomar Render er link bosao,
+      jemon "https://stranger-chat.onrender.com"
+============================================================ */
+const SERVER_URL = "";
+const DEPLOYED_BACKEND_URL = ""; // GitHub Pages use korle ekhane Render link bosao
+function backendBase(){
+  if(DEPLOYED_BACKEND_URL) return DEPLOYED_BACKEND_URL.replace(/\/+$/,"");
+  return SERVER_URL || "";
+}
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+let toastTimer;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),3200); }
+
+function redact(text){
+  let hidden=false;
+  const mask=()=>{hidden=true;return '<span class="hidden-tag">🚫 hidden (nirapottar jonno)</span>';};
+  text=text
+    .replace(/https?:\/\/[^\s]+/gi,mask)
+    .replace(/www\.[^\s]+/gi,mask)
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,mask)
+    .replace(/(\+?880|0)1[3-9]\d{8}/g,mask)
+    .replace(/01[3-9]\d{8}/g,mask);
+  return {text,hidden};
+}
+
+/* ---------- landing fake online count ---------- */
+let online=1284;
+setInterval(()=>{ if(realMode) return; online=Math.max(640,online+Math.round((Math.random()-.45)*38));
+  const s=online.toLocaleString("en-US");
+  $("onlineCount").textContent=s; $("onlineCount2").textContent=s; $("statOnline").textContent=s;
+},4000);
+
+/* ---------- age gate ---------- */
+function openAgeGate(){ $("ageModal").classList.add("open"); $("ageCheck").focus(); }
+function closeAgeGate(){ $("ageModal").classList.remove("open"); }
+$("ageCheck").addEventListener("change",e=>$("ageGo").disabled=!e.target.checked);
+function confirmAge(){
+  if(!$("ageCheck").checked) return;
+  closeAgeGate();
+  $("landing").style.display="none";
+  $("appView").classList.add("active");
+  window.scrollTo(0,0);
+  addSystem(realMode ? "Welcome! 👋 'Start' button chap din — real stranger match hobe." : "Welcome! 👋 Server connect hole 'Start' chap din. Ektu opekkha korun…");
+  // realMode holei auto-start, nahole user Start chap dile tokhon check hobe
+  setTimeout(()=>{ if(realMode) startChat(); },700);
+}
+function goHome(e){ e.preventDefault(); stopChat(true); $("appView").classList.remove("active"); $("landing").style.display=""; window.scrollTo(0,0); }
+
+/* ---------- interests ---------- */
+let interests=[];
+$("interestInput").addEventListener("keydown",e=>{
+  if(e.key!=="Enter")return; e.preventDefault();
+  const v=e.target.value.trim().toLowerCase();
+  if(!v)return;
+  if(interests.includes(v)){toast("Ei interest agei ache");return;}
+  if(interests.length>=5){toast("Max 5 ta interest dite parben");return;}
+  interests.push(v); e.target.value=""; renderChips();
+  toast("Interest add hoyeche: "+v);
+});
+function renderChips(){
+  $("chips").innerHTML=interests.map(i=>`<span class="chip">${escapeHtml(i)}<button onclick="removeInterest('${i.replace(/'/g,"")}')" aria-label="remove">×</button></span>`).join("");
+}
+function removeInterest(i){ interests=interests.filter(x=>x!==i); renderChips(); }
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* ---------- chat state ---------- */
+let connected=false, searching=false, currentPersona=null, replyTimer=null, searchTimer=null, startTime=null, clockTimer=null, greeted=false;
+/* REAL mode state */
+let socket=null, realMode=false, pc=null, typingHideTimer=null, lastTypingEmit=0, pendingRealSearch=false;
+
+function setStatus(text,cls){ const p=$("statusPill"); p.textContent=text; p.className="status-pill "+cls; }
+function setButtons(state){
+  // state: idle | searching | chatting
+  $("startBtn").disabled = state!=="idle";
+  $("nextBtn").disabled  = state!=="chatting";
+  $("stopBtn").disabled  = !(state==="chatting"||state==="searching");
+  $("reportBtn").disabled= state!=="chatting";
+  $("msgInput").disabled = state!=="chatting";
+  $("sendBtn").disabled  = state!=="chatting";
+}
+function addSystem(text){
+  const d=document.createElement("div"); d.className="sys"; d.textContent=text;
+  const box=$("messages"); box.appendChild(d); box.scrollTop=box.scrollHeight;
+}
+function addMsg(text,who){
+  const r=redact(text);
+  const d=document.createElement("div"); d.className="msg "+who;
+  d.innerHTML=escapeHtml(r.text)+(r.hidden?" "+'<span class="hidden-tag">🚫 hidden</span>':"")+`<span class="meta">${who==="me"?"Apni":"Stranger"} · ${new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</span>`;
+  const box=$("messages"); box.appendChild(d); box.scrollTop=box.scrollHeight;
+}
+function showTyping(on){
+  let t=$("typingRow");
+  if(on && !t){
+    t=document.createElement("div"); t.id="typingRow"; t.className="msg them typing";
+    t.innerHTML="<i></i><i></i><i></i>"; t.style.padding="14px 16px";
+    $("messages").appendChild(t); $("messages").scrollTop=$("messages").scrollHeight;
+  }
+  if(!on && t) t.remove();
+}
+function startClock(){
+  stopClock(); startTime=Date.now();
+  clockTimer=setInterval(()=>{ const s=Math.floor((Date.now()-startTime)/1000);
+    $("chatTimer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); },1000);
+}
+function stopClock(){ clearInterval(clockTimer); $("chatTimer").textContent="00:00"; }
+
+/* ---------- demo personas ---------- */
+const PERSONAS=[
+ {district:"Dhaka (Mirpur)", interests:["cricket","music"], hi:"Assalamu alaikum! Kemon achen? 👋", reply:["Alhamdulillah valo! Apni kemon achen?","Dhaka thekai bolchi. Apni kothay thaken?","Cricket er kotha bolte thakle valo lage 🏏","Haha thik bolechen 😂","Apnar ki music valo lage?","Ajke din ta kemon gelo apnar?"]},
+ {district:"Chattogram", interests:["music","movie"], hi:"Hello! Kemon achen? 😊", reply:["Valo achi! Apni kemon?","Chattogram theke bolchi. Sea beach dekhechen kokhono?","Movie niye kotha bolte valo lage amar 🎬","Haha 😂 ekdom thik","Apnar favourite gaan kon ta?"]},
+ {district:"Sylhet", interests:["cricket","travel"], hi:"Hi! Kemon achen?", reply:["Alhamdulillah! Apni kemon achen?","Sylhet theke. Cha bagan khub sundor ekhane 🍃","Travel korte valo lage? Kothay kothay gechen?","Thik kotha 😄","Apni ki porashona koren naki job koren?"]},
+ {district:"Khulna", interests:["movie","food"], hi:"Assalamu alaikum! Ki kortchen ekhon?", reply:["Ei to, chat kortchi apnar sathe 😊","Khulna theke bolchi. Apni?","Valo khabar kotha bolun to — biryani naki tehari?","Haha ha 😂","Sundorbon dekhechen kokhono?"]},
+ {district:"Rajshahi", interests:["music","cricket"], hi:"Hello hello! Kemon achen?", reply:["Valo achi, apni kemon?","Rajshahi theke! Mango khaichen ei season e? 🥭","Gaan shunen? Kon type valo lage?","Eka eka bore lagchilo, valo laglo kotha bole","Apnar cricket team kon ta?"]},
+ {district:"Barishal", interests:["travel","movie"], hi:"Hi! Kemon achen apni?", reply:["Alhamdulillah valo. Apni kemon achen?","Barishal theke bolchi, nodir desh 🌊","Boat diye kothao ghurte gechen?","Thik i bolechen 😄","Apnar sathe kotha bole valo lagche"]},
+ {district:"Cumilla", interests:["food","music"], hi:"Assalamu alaikum! 😊", reply:["Wa alaikum assalam! Kemon achen?","Cumilla theke. Apni kothay thaken?","Roshmalai khaichen? Cumillar famous 🍮","Haha 😂","Ki niye kotha bolte chan?"]},
+ {district:"Mymensingh", interests:["cricket","travel"], hi:"Hello! Kemon achen?", reply:["Valo! Apni kemon achen?","Mymensingh theke bolchi. Thanda ektu beshi ekhane ❄️","Cricket dekhen regular?","Thik ache 😊","Bore hole majhe majhe emon chat kori"]}
+];
+const KEYWORD_REPLIES=[
+ [/^(hi|hello|hey|salam)/i,["Hello! 👋 Kemon achen?","Hi hi! Ki kortchen?","Assalamu alaikum! Kemon achen?"]],
+ [/kemon|valo ach/i,["Alhamdulillah valo! Apni kemon achen?","Ei to, cholche valo. Apnar din kemon gelo?"]],
+ [/kothay|thaken|district|dhaka|chattogram|sylhet/i,["Ami {district} theke. Apni kothay thaken?"]],
+ [/cricket/i,["Cricket amar khub valo lage 🏏 Bangladesh er match thakle miss kori na!","Hya! Last match ta dekhechen? Ki excitement chilo!"]],
+ [/music|gaan|song/i,["Music shunle mon valo hoye jay 🎵 Apnar favourite gaan kon ta?","Amar soft gaan valo lage, ratre shuni"]],
+ [/movie|cinema|film/i,["Movie dekha amar hobby 🎬 Apnar favourite movie kon ta?","Recent valo ekta movie dekhlen?"]],
+ [/bye|allah hafez|valo thak/i,["Allah Hafez! Valo thakben 👋","Bye bye! Abar kotha hobe insaAllah"]],
+ [/thank|dhonnobad/i,["Are, welcome! 😊","Motlob nai, valo lagle amar o valo lage"]],
+ [/😂|haha/i,["😂😂","Haha thik 😄"]],
+ [/age|boyosh|name|naam/i,["Ekhane naam boyosh lage na, sudhu kotha boli 😊 Apnar moto manush er sathe golpo korte valo lage"]],
+];
+function pickPersona(){
+  let pool=PERSONAS.filter(p=>!currentPersona||p!==currentPersona);
+  if(interests.length){ const m=pool.filter(p=>p.interests.some(i=>interests.includes(i))); if(m.length) pool=m; }
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function botReply(userText){
+  const low=userText.toLowerCase();
+  for(const [re,replies] of KEYWORD_REPLIES){
+    if(re.test(low)){ let r=replies[Math.floor(Math.random()*replies.length)]; return r.replace("{district}",currentPersona.district); }
+  }
+  let r=currentPersona.reply[Math.floor(Math.random()*currentPersona.reply.length)];
+  if(interests.length && Math.random()<.3) r=`${interests[0]} niyeo kotha bolte pari, apnar interest dekhlam 😊`;
+  return r;
+}
+function scheduleBotReply(userText){
+  clearTimeout(replyTimer);
+  replyTimer=setTimeout(()=>{
+    if(!connected||!currentPersona)return;
+    showTyping(true);
+    setTimeout(()=>{ showTyping(false); if(connected) addMsg(botReply(userText),"them"); },1100+Math.random()*1500);
+  },500+Math.random()*700);
+}
+
+/* ---------- flow (REAL first, demo sudhu file:// fallback) ---------- */
+function searchingUI(msg){
+  $("messages").innerHTML = msg ? "" : $("messages").innerHTML;
+  if(msg) addSystem(msg);
+  setStatus("🔎 Searching…","searching"); setButtons("searching");
+  $("strangerName").textContent="Stranger khujchi…";
+  $("strangerInfo").innerHTML='Real manush match hocche, ektu opekkha korun · <span id="chatTimer">00:00</span>';
+  $("stagePlaceholder").style.display=""; $("stageAvatar").textContent="?";
+  $("remoteVideo").style.display="none";
+  $("stageText").innerHTML='<span style="color:#fff;font-weight:700">Searching…</span><br>Real user online holei connect hobe';
+}
+function startChat(){
+  if(searching||connected)return;
+  greeted=false;
+  if(realMode && socket){
+    searching=true;
+    searchingUI("");
+    $("messages").innerHTML="";
+    addSystem("🔎 Real stranger khujchi… online manush match holei connect hobe");
+    socket.emit("find-partner",{interests});
+  } else if(location.protocol.startsWith("http")){
+    // server page theke khulche kintu socket ekhono connect hocche — demo te jabe na, opekkha korbe
+    searching=true; pendingRealSearch=true;
+    searchingUI("");
+    $("messages").innerHTML="";
+    addSystem("⏳ Real server connect hocche… connect holei khujbe");
+  } else {
+    // file:// diye khulle server nai — tokhon demo bot (clearly labeled)
+    searching=true;
+    searchingUI("🔎 (DEMO mode — real na) Random stranger khujchi…");
+    searchTimer=setTimeout(connectStranger,1400+Math.random()*1800);
+  }
+}
+function onRealMatched(data){
+  searching=false; connected=true; currentPersona=null;
+  $("strangerName").textContent="👤 Stranger (real user)";
+  $("strangerInfo").innerHTML=`🟢 Real manush connected${data&&data.initiator?"":""} · <span id="chatTimer">00:00</span>`;
+  setStatus("● Connected (real)","connected"); setButtons("chatting"); startClock();
+  $("stageAvatar").textContent="?";
+  $("stageText").innerHTML=`<b style="color:#fff;font-size:18px">Real stranger connected</b><br><small>Camera on korle video call hobe</small>`;
+  addSystem("✅ Real stranger connected! Salam din 👋");
+  $("msgInput").focus();
+  setupPeer(!!(data&&data.initiator));
+}
+function connectStranger(){
+  searching=false; connected=true;
+  currentPersona=pickPersona();
+  const shared=interests.filter(i=>currentPersona.interests.includes(i));
+  $("strangerName").textContent="👤 Stranger";
+  $("strangerInfo").innerHTML=`📍 ${currentPersona.district} · ${shared.length? "🎯 common interest: "+shared.join(", ") : "anonymous"} · <span id="chatTimer">00:00</span>`;
+  setStatus("● Connected","connected"); setButtons("chatting"); startClock();
+  $("stageAvatar").textContent="?";
+  $("stageText").innerHTML=`<b style="color:#fff;font-size:18px">Stranger connected</b><br>📍 ${currentPersona.district}<br><small>Camera off — sudhu chat hocche</small>`;
+  addSystem("✅ Stranger connected! Salam din 👋");
+  $("msgInput").focus();
+  setTimeout(()=>{ if(connected){ addMsg(currentPersona.hi,"them"); greeted=true; } },700);
+  if(backendBase()) toast("Real server mode — real user connect hoyeche");
+}
+function disconnect(silent){
+  clearTimeout(searchTimer); clearTimeout(replyTimer); showTyping(false);
+  connected=false; searching=false; currentPersona=null; stopClock();
+}
+function stopChat(silent){
+  const was=connected||searching;
+  if(realMode&&socket) socket.emit("stop");
+  cleanupPeer();
+  disconnect();
+  setStatus("● Offline",""); setButtons("idle");
+  $("strangerName").textContent="Kono stranger nai ekhono";
+  $("strangerInfo").innerHTML='Start chap dile random manush match hobe · <span id="chatTimer">00:00</span>';
+  $("stagePlaceholder").style.display="";
+  $("remoteVideo").style.display="none";
+  $("stageText").innerHTML='Chat sesh. <b style="color:#fff">Start</b> chap dile abar notun stranger paben.';
+  if(was&&!silent){ addSystem("⏹ Chat sesh hoye geche. Start chap dile abar try korun."); toast("Chat stop hoyeche"); }
+}
+function nextStranger(){
+  if(!connected && !searching)return;
+  cleanupPeer();
+  if(realMode&&socket){
+    addSystem("⏭ Next — ei chat sesh, notun real stranger khujchi…");
+    connected=false; searching=true; stopClock(); showTyping(false);
+    searchingUI("");
+    socket.emit("find-partner",{interests});
+    return;
+  }
+  if(!connected)return;
+  addSystem("⏭ Next — ei chat sesh, notun stranger khujchi…");
+  disconnect(); setStatus("🔎 Searching…","searching");
+  $("nextBtn").disabled=true; $("stopBtn").disabled=false; $("reportBtn").disabled=true; $("msgInput").disabled=true; $("sendBtn").disabled=true;
+  $("strangerName").textContent="Notun stranger khujchi…";
+  searching=true;
+  searchTimer=setTimeout(connectStranger,1200+Math.random()*1600);
+}
+function reportStranger(){
+  if(!connected)return;
+  if(realMode&&socket) socket.emit("report");
+  toast("🚩 Report pathano hoyeche. Apni nirapod thakun — notun stranger dicchi");
+  addSystem("🚩 Stranger report kora hoyeche. Chat sesh kora hocche…");
+  setTimeout(nextStranger,600);
+}
+function sendMessage(){
+  const inp=$("msgInput"); const v=inp.value.trim(); if(!v||!connected)return;
+  addMsg(v,"me"); inp.value=""; inp.focus();
+  if(realMode&&socket){ socket.emit("message",v); }
+  else { scheduleBotReply(v); }
+}
+function quickSend(t){ if(!connected){toast("Age Start chap diye stranger connect korun");return;} $("msgInput").value=t; sendMessage(); }
+$("msgInput").addEventListener("keydown",e=>{ if(e.key==="Enter")sendMessage(); });
+
+/* ---------- WebRTC video (real user der moddhe) ---------- */
+let micStream=null;
+function cleanupPeer(){ if(pc){ try{pc.close();}catch(e){} pc=null; } const rv=$("remoteVideo"); rv.srcObject=null; rv.style.display="none"; if(connected||searching){$("stagePlaceholder").style.display="";} }
+function addLocalTracks(){
+  if(!pc)return;
+  if(camStream) camStream.getTracks().forEach(t=>{ if(!pc.getSenders().some(s=>s.track===t)) pc.addTrack(t,camStream); });
+  if(micStream) micStream.getTracks().forEach(t=>{ if(!pc.getSenders().some(s=>s.track===t)) pc.addTrack(t,micStream); });
+}
+async function setupPeer(initiator){
+  if(!realMode||!socket) return;
+  cleanupPeer();
+  pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+  addLocalTracks();
+  pc.ontrack=e=>{ const rv=$("remoteVideo"); rv.srcObject=e.streams[0]; rv.style.display="block"; $("stagePlaceholder").style.display="none"; };
+  pc.onicecandidate=e=>{ if(e.candidate) socket.emit("webrtc",{type:"ice",candidate:e.candidate}); };
+  if(initiator){
+    try{ const offer=await pc.createOffer(); await pc.setLocalDescription(offer); socket.emit("webrtc",{type:"offer",sdp:offer}); }catch(err){}
+  }
+}
+async function handleSignal(data){
+  if(!pc) setupPeer(false);
+  if(!pc)return;
+  try{
+    if(data.type==="offer"){ addLocalTracks(); await pc.setRemoteDescription(data.sdp); const ans=await pc.createAnswer(); await pc.setLocalDescription(ans); socket.emit("webrtc",{type:"answer",sdp:ans}); }
+    else if(data.type==="answer"){ await pc.setRemoteDescription(data.sdp); }
+    else if(data.type==="ice"&&data.candidate){ await pc.addIceCandidate(data.candidate); }
+  }catch(err){}
+}
+async function renegotiate(){ if(pc&&connected&&realMode&&socket){ try{ addLocalTracks(); const o=await pc.createOffer(); await pc.setLocalDescription(o); socket.emit("webrtc",{type:"offer",sdp:o}); }catch(e){} } }
+
+/* ---------- camera / mic ---------- */
+let camStream=null, micOn=false;
+async function toggleCamera(){
+  const btn=$("camBtn");
+  if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; $("localVideo").srcObject=null; $("localCam").classList.remove("on"); btn.textContent="📷 Camera On"; btn.classList.remove("on"); return; }
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:true});
+    $("localVideo").srcObject=camStream; $("localCam").classList.add("on");
+    btn.textContent="📷 Camera Off"; btn.classList.add("on");
+    toast("Camera on hoyeche");
+    renegotiate();
+  }catch(e){ toast("Camera permission pawa jay ni. Browser setting e camera allow korun, ba camera charai chat korun."); }
+}
+async function toggleMic(){
+  const btn=$("micBtn");
+  const tracks=(camStream?camStream.getTracks():[]).filter(t=>t.kind==="audio").concat(micStream?micStream.getTracks():[]);
+  if(micOn){ tracks.forEach(t=>t.enabled=false); micOn=false; btn.textContent="🎤 Mic On"; btn.classList.remove("on"); return; }
+  try{
+    if(!micStream){ micStream=await navigator.mediaDevices.getUserMedia({audio:true}); }
+    micStream.getTracks().forEach(t=>t.enabled=true);
+    micOn=true; btn.textContent="🎤 Mic Off"; btn.classList.add("on");
+    toast("Mic on hoyeche");
+    renegotiate();
+  }catch(e){ toast("Mic permission pawa jay ni. Browser setting e mic allow korun."); }
+}
+
+/* ---------- REAL socket connection ---------- */
+function setModeBadge(){
+  const b=$("modeBadge");
+  if(realMode){ b.innerHTML="🟢 REAL users (server connected)"; }
+  else { b.innerHTML = location.protocol.startsWith("http") ? "🟡 Server connect hocche…" : "🟡 DEMO mode — server nai (file khula)"; }
+}
+function initRealSocket(){
+  if(!location.protocol.startsWith("http")){ setModeBadge(); return; } // file:// = demo fallback
+  if(location.hostname.endsWith("github.io") && !backendBase()){
+    $("modeBadge").innerHTML="⚠️ Kono server nai — index.html e DEPLOYED_BACKEND_URL te Render link bosao";
+    return;
+  }
+  const s=document.createElement("script");
+  s.src=backendBase()+"/socket.io/socket.io.js";
+  s.onload=()=>{
+    socket=io(backendBase()||undefined,{transports:["websocket","polling"]});
+    socket.on("connect",()=>{
+      realMode=true; setModeBadge();
+      addSystem("🟢 Real server connected! Ekhon Start chap dile REAL manush match hobe — ar demo bot asbe na.");
+      toast("🟢 Real server connected");
+      if(pendingRealSearch){ pendingRealSearch=false; socket.emit("find-partner",{interests}); }
+    });
+    socket.on("disconnect",()=>{
+      if(realMode){ addSystem("⚠️ Server connection chole geche. Server chaliye abar khulun http://localhost:3000"); }
+      realMode=false; setModeBadge();
+    });
+    socket.on("online-count",n=>{
+      const txt=Number(n).toLocaleString("en-US");
+      $("onlineCount").textContent=txt; $("onlineCount2").textContent=txt; $("statOnline").textContent=txt;
+    });
+    socket.on("waiting",()=>{ if(searching) addSystem("⏳ Ekhon onno keu online nai — karor ashar opekkhay achi. Asolei real user aslei match hobe."); });
+    socket.on("matched",data=>onRealMatched(data));
+    socket.on("message",t=>{ if(connected) addMsg(String(t),"them"); });
+    socket.on("typing",()=>{ if(!connected)return; showTyping(true); clearTimeout(typingHideTimer); typingHideTimer=setTimeout(()=>showTyping(false),2500); });
+    socket.on("partner-left",()=>{ if(connected||searching){ addSystem("👋 Stranger chole geche. Start ba Next chap din."); cleanupPeer(); connected=false; searching=false; stopClock(); showTyping(false); setStatus("● Offline",""); setButtons("idle"); $("strangerName").textContent="Kono stranger nai ekhono"; $("strangerInfo").innerHTML='Start chap dile abar match hobe · <span id="chatTimer">00:00</span>'; $("stagePlaceholder").style.display=""; $("stageText").innerHTML='Stranger chole geche. <b style="color:#fff">Start</b> chap dile abar try korun.'; } });
+    socket.on("webrtc",data=>handleSignal(data));
+  };
+  s.onerror=()=>{ setModeBadge(); };
+  document.head.appendChild(s);
+}
+$("msgInput").addEventListener("input",()=>{
+  if(!realMode||!socket||!connected)return;
+  const now=Date.now(); if(now-lastTypingEmit<1200)return;
+  lastTypingEmit=now; socket.emit("typing");
+});
+
+/* init */
+setButtons("idle"); renderChips(); setModeBadge(); initRealSocket();
+addSystem(location.protocol.startsWith("http")
+  ? "👋 Welcome! Real server connect holei Start chap din — REAL manush match hobe."
+  : "👋 Welcome! Eta DEMO mode (file khulechen) — REAL user er jonno node server.js chaliye http://localhost:3000 khulun. Niyom README te ache.");
+document.addEventListener("keydown",e=>{ if(e.key==="Escape")closeAgeGate(); });
+</script>
+</body>
+</html>
